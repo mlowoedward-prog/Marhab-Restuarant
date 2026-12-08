@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="sw" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Marhab' Restaurant — Delivery Menu</title>
+    <meta name="description" content="Agiza chakula cha moto cha Kiswahili, Kiarabu na vyakula vya haraka kutoka Marhab' Restaurant — tunakuletea mpaka ulipo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="marhab.css?v=10">
+</head>
+<body>
+
+    <!-- ==================== DELIVERY WELCOME SCREEN ==================== -->
+    <section id="welcomeScreen" class="welcome-screen" aria-label="Karibu Marhab' Restaurant">
+        <div class="welcome-card">
+            <div class="welcome-top-row">
+                <span class="status-pill halal">
+                    <i class="fas fa-certificate"></i> <span data-i18n="halalBadge">100% Halal</span>
+                </span>
+                <div class="welcome-top-actions">
+                    <button type="button" class="theme-toggle" id="welcomeThemeToggleBtn" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" id="welcomeThemeIcon"></i>
+                    </button>
+                    <div class="lang-segmented" role="group" aria-label="Language">
+                        <button type="button" class="lang-opt active" data-lang="sw" aria-label="Swahili">SW</button>
+                        <button type="button" class="lang-opt" data-lang="en" aria-label="English">EN</button>
+                        <button type="button" class="lang-opt" data-lang="ar" aria-label="Arabic">AR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-brand-hero">
+                <div class="welcome-logo-showcase">
+                    <img src="marhab-logo.png?v=5" alt="Marhab' Restaurant Logo" class="welcome-logo">
+                </div>
+                <h1 class="welcome-greeting" id="welcomeRestaurantName" data-i18n="welcomeGreeting">Karibu Marhab' Restaurant</h1>
+                <p class="welcome-address-pill"><i class="fas fa-map-marker-alt"></i> <span id="welcomeLocationText">Lumumba Street, Kariakoo</span></p>
+            </div>
+
+            <!-- PRIMARY CTA -->
+            <button type="button" class="welcome-primary-cta" id="enterMenuBtn">
+                <span data-i18n="orderNowCta">Tazama Menyu</span>
+                <i class="fas fa-arrow-right dir-arrow"></i>
+            </button>
+
+            <!-- DIRECT CONTACT ROW -->
+            <div class="welcome-contact-row">
+                <a href="#" id="welcomeWhatsappLink" target="_blank" rel="noopener" class="welcome-contact-link wa">
+                    <i class="fab fa-whatsapp"></i> <span data-i18n="whatsappUs">WhatsApp</span>
+                </a>
+                <a href="#" id="welcomeCallLink" class="welcome-contact-link call">
+                    <i class="fas fa-phone-alt"></i> <span data-i18n="callUs">Piga Simu</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
+
+        <!-- BRAND HEADER -->
+        <header class="brand-header">
+            <div class="header-top-bar">
+                <button type="button" class="delivery-badge-pill" id="headerDeliveryBadge" aria-label="Delivery info">
+                    <i class="fas fa-motorcycle"></i>
+                    <span data-i18n="deliveryOnlyBadge">Delivery</span>
+                    <span class="pill-sep">•</span>
+                    <span id="headerEtaText">30–45 min</span>
+                </button>
+                <div class="header-right-actions">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" id="headerThemeIcon"></i>
+                    </button>
+                    <div class="lang-segmented" role="group" aria-label="Language">
+                        <button type="button" class="lang-opt active" data-lang="sw" aria-label="Swahili">SW</button>
+                        <button type="button" class="lang-opt" data-lang="en" aria-label="English">EN</button>
+                        <button type="button" class="lang-opt" data-lang="ar" aria-label="Arabic">AR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logo-wrap" id="headerBrandHome" title="Rudi Mwanzo">
+                <img src="marhab-logo.png?v=5" alt="Marhab' Restaurant Logo" class="logo">
+                <span class="sr-only" id="headerRestaurantName">Marhab' Restaurant</span>
+                <span class="header-brand-meta">
+                    <span class="pulse-dot-inline"></span>
+                    <span data-i18n="openNow">Wazi Kila Siku • 07:00 AM – 09:00 PM</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- ==================== MAIN MENU VIEW ==================== -->
+        <main id="menuView" class="view-section">
+
+            <!-- STICKY SEARCH & CATEGORIES -->
+            <div class="sticky-controls" id="stickyControls">
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Tafuta biriani, mandi, tingisha, shake, mojito..." autocomplete="off">
+                        <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Clear search">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="filter-btn" id="filterBtn" aria-label="Filter and sort dishes">
+                        <i class="fas fa-sliders-h"></i>
+                        <span class="filter-dot hidden" id="filterDot"></span>
+                    </button>
+                </div>
+
+                <!-- CATEGORIES -->
+                <div class="categories" id="categoryList" role="tablist" aria-label="Menu Categories">
+                    <!-- Populated dynamically by marhab.js -->
+                </div>
+            </div>
+
+            <!-- ACTIVE FILTER CHIPS -->
+            <div class="active-filters hidden" id="activeFiltersBar"></div>
+
+            <!-- MENU SECTIONS & HORIZONTAL DISH BARS -->
+            <div class="menu-sections-board" id="foodGrid">
+                <!-- Populated dynamically by marhab.js -->
+            </div>
+
+            <!-- EMPTY SEARCH STATE -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon"><i class="fas fa-utensils"></i></div>
+                <h3 data-i18n="noDishesTitle">Hakuna chakula kilichopatikana</h3>
+                <p data-i18n="noDishesSub">Jaribu kutafuta jina jingine au ondoa vichujio.</p>
+                <button type="button" class="secondary-btn" id="resetAllBtn" data-i18n="resetFilters">Ondoa Vichujio Vyote</button>
+            </div>
+
+        </main>
+
+        <!-- ==================== DELIVERY ORDERS & WHATSAPP CHECKOUT VIEW ==================== -->
+        <section id="ordersView" class="view-section hidden" aria-label="Oda Yako ya Delivery">
+            <div class="subview-header">
+                <button type="button" class="icon-back-btn" id="backToMenuFromOrders" aria-label="Back to menu">
+                    <i class="fas fa-arrow-left dir-arrow"></i>
+                </button>
+                <h2 data-i18n="yourOrder">Oda Yako</h2>
+                <button type="button" class="text-danger-btn hidden" id="clearCartBtn" data-i18n="clearAll">Futa</button>
+            </div>
+
+            <!-- EMPTY CART STATE -->
+            <div class="empty-state" id="emptyCartState">
+                <div class="empty-icon"><i class="fas fa-shopping-bag"></i></div>
+                <h3 data-i18n="emptyCartTitle">Kikapu chako kiko tupu</h3>
+                <p data-i18n="emptyCartSub">Chagua biriani, pilau, mishkaki, shawarma, pizza, baga na vinywaji baridi.</p>
+                <button type="button" class="primary-red-btn" id="browseMenuFromCartBtn">
+                    <i class="fas fa-book-open"></i> <span data-i18n="browseMenu">Tazama Menyu</span>
+                </button>
+            </div>
+
+            <!-- ACTIVE CART & DELIVERY CHECKOUT -->
+            <div id="cartContentWrap" class="cart-content-wrap hidden">
+                <div class="cart-items-list" id="cartItemsList"></div>
+
+                <button type="button" class="add-more-items-btn" id="addMoreItemsBtn">
+                    <i class="fas fa-plus"></i> <span data-i18n="addMoreDishes">Ongeza vyakula vingine</span>
+                </button>
+
+                <!-- DELIVERY DETAILS CARD -->
+                <div class="checkout-card">
+                    <h3 class="checkout-card-title">
+                        <i class="fas fa-motorcycle text-red"></i>
+                        <span data-i18n="deliveryDetailsTitle">Taarifa za Kuletewa (Delivery)</span>
+                    </h3>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="customerNameInput" data-i18n="yourName">Jina Lako</label>
+                            <input type="text" id="customerNameInput" placeholder="Mfano: Amina / Juma">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerPhoneInput"><span data-i18n="phoneNumber">Namba ya Simu</span> <span class="req">*</span></label>
+                            <input type="tel" id="customerPhoneInput" placeholder="Mfano: 0712 345 678">
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="deliveryAddressInput"><span data-i18n="deliveryArea">Mtaa / Eneo &amp; Alama ya Karibu</span> <span class="req">*</span></label>
+                            <input type="text" id="deliveryAddressInput" placeholder="Mfano: Karibu na kituo cha mafuta au jengo maarufu">
+                        </div>
+
+                        <!-- Delivery Note -->
+                        <div class="form-field full-width">
+                            <label for="orderGeneralNote" data-i18n="orderNote">Maelekezo ya Ziada (Hiari)</label>
+                            <input type="text" id="orderGeneralNote" placeholder="Mfano: Pilipili pembeni, piga simu ukifika...">
+                        </div>
+                    </div>
+
+                    <div class="pin-tip-banner">
+                        <i class="fas fa-map-pin"></i>
+                        <span data-i18n="pinTipText">Kidokezo: Baada ya kutuma oda, tuma pia Location Pin yako WhatsApp ili dereva afike haraka.</span>
+                    </div>
+                </div>
+
+                <!-- BILL SUMMARY -->
+                <div class="checkout-card summary-card">
+                    <div class="summary-row total-row">
+                        <span data-i18n="totalAmount">Jumla ya Oda</span>
+                        <span id="summaryTotal" class="price-ltr">TZS 0</span>
+                    </div>
+
+                    <button type="button" class="whatsapp-checkout-btn" id="whatsappOrderBtn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-i18n="sendWhatsapp">Tuma Oda kwa WhatsApp</span>
+                    </button>
+
+                    <button type="button" class="copy-order-btn" id="copyOrderBtn">
+                        <i class="far fa-copy"></i>
+                        <span data-i18n="copySummary">Nakili Muhtasari wa Oda</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FLOATING CART BAR (HOME VIEW) -->
+    <div class="floating-cart-wrap hidden" id="floatingCartBar">
+        <button type="button" class="floating-cart-btn" id="floatingCheckoutBtn">
+            <div class="fc-left">
+                <span class="fc-badge" id="floatingCartCount">0</span>
+                <span class="fc-label" data-i18n="viewOrder">Tazama Oda</span>
+            </div>
+            <div class="fc-right">
+                <span class="fc-total price-ltr" id="floatingCartTotal">TZS 0</span>
+                <i class="fas fa-chevron-right dir-arrow"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- DISH DETAIL MODAL (NO PER-DISH PICTURE) -->
+    <div class="modal-overlay hidden" id="dishModalOverlay" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+        <div class="modal-sheet dish-sheet">
+            <div class="dish-modal-top-bar">
+                <div class="dish-modal-badges" id="dishModalBadges"></div>
+                <button type="button" class="sheet-close-btn" id="dishModalClose" aria-label="Close dish details">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="dish-modal-body">
+                <div class="dish-title-row">
+                    <h2 id="dishModalTitle">Dish Name</h2>
+                    <span class="dish-modal-price price-ltr" id="dishModalPrice">TZS 0</span>
+                </div>
+
+                <div class="dish-modal-meta">
+                    <span id="dishModalRating" class="modal-rating"></span>
+                    <span class="meta-dot">•</span>
+                    <span id="dishModalTime"><i class="far fa-clock"></i> 15 min</span>
+                    <span class="meta-dot">•</span>
+                    <span class="halal-inline"><i class="fas fa-check-circle"></i> <span data-i18n="halalShort">Halal</span></span>
+                </div>
+
+                <p class="dish-modal-desc" id="dishModalDesc"></p>
+
+                <!-- SPICE LEVEL -->
+                <div class="option-group" id="spiceSection">
+                    <div class="option-header">
+                        <h4 data-i18n="spiceLevel">Kiwango cha Pilipili</h4>
+                        <span class="opt-badge" data-i18n="chooseOne">Chagua 1</span>
+                    </div>
+                    <div class="spice-pills" id="spiceOptions"></div>
+                </div>
+
+                <!-- SPECIAL INSTRUCTIONS -->
+                <div class="option-group">
+                    <div class="option-header">
+                        <h4 data-i18n="specialInstructions">Maelekezo Maalum</h4>
+                        <span class="opt-badge optional" data-i18n="optional">Hiari</span>
+                    </div>
+                    <input type="text" id="dishNoteInput" class="dish-note-input" placeholder="Mfano: Bila vitunguu, sosi pembeni...">
+                </div>
+            </div>
+
+            <div class="dish-modal-footer">
+                <div class="qty-stepper">
+                    <button type="button" id="modalQtyMinus" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+                    <span id="modalQtyVal">1</span>
+                    <button type="button" id="modalQtyPlus" aria-label="Increase quantity"><i class="fas fa-plus"></i></button>
+                </div>
+                <button type="button" class="add-to-order-btn" id="addToCartConfirmBtn">
+                    <span data-i18n="addToOrder">Weka Kwenye Oda</span> • <span id="modalTotalBtnPrice" class="price-ltr">TZS 0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER & SORT MODAL -->
+    <div class="modal-overlay hidden" id="filterModalOverlay" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+        <div class="modal-sheet filter-sheet">
+            <div class="sheet-top-bar">
+                <h3 id="filterModalTitle" data-i18n="filterAndSort">Chuja &amp; Panga</h3>
+                <button type="button" class="sheet-close-btn" id="filterModalClose" aria-label="Close filters">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="filter-sheet-body">
+                <div class="option-group">
+                    <h4 data-i18n="sortBy">Panga Kwa</h4>
+                    <div class="filter-chip-grid" id="sortOptions">
+                        <button type="button" class="filter-choice active" data-sort="recommended" data-i18n="sortRecommended">Inayopendekezwa</button>
+                        <button type="button" class="filter-choice" data-sort="price-asc" data-i18n="sortPriceAsc">Bei: Ndogo → Kubwa</button>
+                        <button type="button" class="filter-choice" data-sort="price-desc" data-i18n="sortPriceDesc">Bei: Kubwa → Ndogo</button>
+                        <button type="button" class="filter-choice" data-sort="time-asc" data-i18n="sortFastest">Haraka Zaidi</button>
+                        <button type="button" class="filter-choice" data-sort="rating-desc" data-i18n="sortTopRated">Inayopendwa Zaidi</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4 data-i18n="quickFilters">Vichujio vya Haraka</h4>
+                    <div class="filter-chip-grid" id="tagFilterOptions">
+                        <button type="button" class="filter-choice" data-tag="popular"><i class="fas fa-fire"></i> <span data-i18n="tagPopular">Maarufu</span></button>
+                        <button type="button" class="filter-choice" data-tag="food"><i class="fas fa-utensils"></i> <span data-i18n="tagFoodOnly">Vyakula Tu</span></button>
+                        <button type="button" class="filter-choice" data-tag="drinks"><i class="fas fa-glass-water"></i> <span data-i18n="tagDrinksOnly">Vinywaji Tu</span></button>
+                        <button type="button" class="filter-choice" data-tag="under10k"><i class="fas fa-tag"></i> <span data-i18n="tagUnder10k">Chini ya TZS 10,000</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-sheet-footer">
+                <button type="button" class="secondary-btn" id="resetFiltersBtn" data-i18n="reset">Futa</button>
+                <button type="button" class="primary-red-btn" id="applyFiltersBtn" data-i18n="showDishes">Onyesha Vyakula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Rudi Juu" title="Rudi Juu">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav hidden" id="bottomNav" aria-label="Primary Navigation">
+        <button type="button" class="nav-item active" data-nav="home">
+            <i class="fas fa-home"></i>
+            <span data-i18n="navHome">Mwanzo</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="search">
+            <i class="fas fa-search"></i>
+            <span data-i18n="navSearch">Tafuta</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="orders">
+            <div class="nav-icon-wrap">
+                <i class="fas fa-receipt"></i>
+                <span class="nav-badge hidden" id="navCartBadge">0</span>
+            </div>
+            <span data-i18n="navOrders">Oda</span>
+        </button>
+    </nav>
+
+    <script src="marhab.js?v=8"></script>
+</body>
+</html>
